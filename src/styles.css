@@ -94,11 +94,9 @@ html[lang="en"] body{font-family:var(--sans)}html[lang="en"] .brand-hero,html[la
 .orders-nav-link svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:560px){.header-actions{gap:7px}.orders-nav-link{width:25px;height:27px;justify-content:center;padding:3px;border:0}.orders-nav-link svg{width:18px;height:18px}.orders-nav-label{display:none}}
 
-/* Keep the featured bottle as a standalone image instead of placing it inside the orbit. */
-.hero:before{display:none}
-.featured-image-wrap{border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
-.featured-image{object-fit:contain}
-@media(max-width:560px){.featured-image-wrap{width:min(200px,58vw);height:250px}}
+/* Center the featured perfume inside its gold orbit on narrow screens. */
+.hero:before{display:block;border-color:rgba(198,153,66,.28)}
+@media(max-width:560px){.featured-image-wrap{grid-column:1/-1;justify-self:center;width:min(200px,58vw);height:250px}}
 .site-search-backdrop{position:fixed;z-index:80;inset:0;background:rgba(24,10,9,.48);backdrop-filter:blur(3px)}
 .site-search-panel{position:fixed;z-index:81;top:70px;left:50%;transform:translateX(-50%);width:min(620px,calc(100vw - 28px));max-height:calc(100vh - 92px);overflow:auto;background:#fffdf9;color:#30241d;border:1px solid #d8c7ab;box-shadow:0 24px 70px #170b0b55;padding:15px}
 .site-search-input-row{display:flex;align-items:center;gap:11px;min-height:48px;padding:0 10px;border:1px solid #ddcfbc;background:#fff}
