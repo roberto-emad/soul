@@ -1,0 +1,13 @@
+import { Link } from "react-router-dom";
+import { copy } from "../translations.js";
+
+export default function Footer({ lang, showToast }) {
+  const t = copy[lang];
+  const onSubmit = (event) => { event.preventDefault(); event.currentTarget.reset(); showToast(t.newsletterSuccess); };
+  return <footer className="site-footer" id="footer"><div className="footer-main">
+    <div className="footer-brand-block"><Link className="wordmark footer-wordmark" to="/">SOUL</Link><p>{t.footerAbout}</p></div>
+    <div><h3>{t.footerExplore}</h3><a href="/#brands">{t.navFamilies}</a><a href="/#finder">{t.navFinder}</a><a href="/#bestsellers">{t.navBest}</a></div>
+    <div><h3>{t.footerHelp}</h3><a href="#footer">{t.contact}</a><a href="#footer">{t.shipping}</a><a href="#footer">{t.returns}</a></div>
+    <form className="newsletter" onSubmit={onSubmit}><h3>{t.newsletterTitle}</h3><p>{t.newsletterText}</p><div className="newsletter-field"><input type="email" required placeholder={t.emailPlaceholder} aria-label={t.emailPlaceholder}/><button type="submit" aria-label={lang === "ar" ? "اشتراك" : "Subscribe"}>↗</button></div></form>
+  </div><div className="footer-bottom"><span>© 2026 SOUL PERFUMES</span><div><a href="#footer">{t.privacy}</a><a href="#footer">{t.terms}</a></div><span>{t.madeIn}</span></div></footer>;
+}
