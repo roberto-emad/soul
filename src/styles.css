@@ -97,6 +97,7 @@ html[lang="en"] body{font-family:var(--sans)}html[lang="en"] .brand-hero,html[la
 /* Center the featured perfume inside its gold orbit on narrow screens. */
 .hero:before{display:block;border-color:rgba(198,153,66,.28)}
 @media(max-width:560px){.featured-image-wrap{grid-column:1/-1;justify-self:center;width:min(200px,58vw);height:250px}}
+@media(max-width:560px){.featured-image-wrap{border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}.featured-image{object-fit:contain}.whatsapp-inquiry{right:14px;left:auto;inset-inline-end:auto;bottom:max(14px,env(safe-area-inset-bottom));width:42px;height:42px;min-height:42px;padding:0;justify-content:center;gap:0}.whatsapp-inquiry svg{width:19px;height:19px}.whatsapp-inquiry span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}}
 .site-search-backdrop{position:fixed;z-index:80;inset:0;background:rgba(24,10,9,.48);backdrop-filter:blur(3px)}
 .site-search-panel{position:fixed;z-index:81;top:70px;left:50%;transform:translateX(-50%);width:min(620px,calc(100vw - 28px));max-height:calc(100vh - 92px);overflow:auto;background:#fffdf9;color:#30241d;border:1px solid #d8c7ab;box-shadow:0 24px 70px #170b0b55;padding:15px}
 .site-search-input-row{display:flex;align-items:center;gap:11px;min-height:48px;padding:0 10px;border:1px solid #ddcfbc;background:#fff}

@@ -1,3 +1,7 @@
+import heroPowderMusk from "../assets/images/hero-cutouts/powder-musk.png";
+import heroDangerous from "../assets/images/hero-cutouts/dangerous-arrogate.png";
+import heroFearless from "../assets/images/hero-cutouts/fearless.png";
+import heroMatchNumber5 from "../assets/images/hero-cutouts/match-number-5.png";
 import matchCaroraGirl from "../assets/images/match/match-carora-girl.jpeg";
 import matchRouge from "../assets/images/match/match-rouge.jpeg";
 import matchNumber5 from "../assets/images/match/match-number-5.jpeg";
@@ -253,10 +257,10 @@ laverneBrand.products = laverneBrand.products.map((product) => {
 });
 
 export const fragrances = [
-  { brand: "IBRAQ", name: "Powder Musk", nameAr: "مسك باودر", price: "EGP 1,400", priceAr: "١٤٠٠ جنيه مصري", priceAmount: 1400, priceCurrency: "EGP ", longevity: "6–8 hrs · approximate", longevityAr: "٦–٨ ساعات · تقديري", notes: ["Jasmine", "Rose", "Cedarwood", "Musk"], notesAr: ["ياسمين", "ورد", "خشب الأرز", "مسك"], image: ibraqPowderMusk },
-  { brand: "ASSAF", name: "Dangerous Arrogate", nameAr: "دانجرس أروغيت", price: "EGP 2,400", priceAr: "٢٤٠٠ جنيه مصري", priceAmount: 2400, priceCurrency: "EGP ", longevity: "8–10 hrs · approximate", longevityAr: "٨–١٠ ساعات · تقديري", notes: ["Orange", "Bergamot", "Lemon Blossom", "Sandalwood"], notesAr: ["برتقال", "برغموت", "زهر الليمون", "خشب الصندل"], image: assafDangerousArrogate },
-  { brand: "LAVERNE", name: "Fearless", nameAr: "فيرلس", price: "EGP 1,950", priceAr: "١٩٥٠ جنيه مصري", priceAmount: 1950, priceCurrency: "EGP ", longevity: "6–8 hrs · approximate", longevityAr: "٦–٨ ساعات · تقديري", notes: ["Bergamot", "Mandarin", "Sandalwood", "Jasmine"], notesAr: ["برغموت", "يوسفي", "خشب الصندل", "ياسمين"], image: laverneFearless },
-  { brand: "MATCH", name: "Match Number 5", nameAr: "ماتش نمبر 5", price: "EGP 1,300", priceAr: "١٣٠٠ جنيه مصري", priceAmount: 1300, priceCurrency: "EGP ", longevity: "6–8 hrs · approximate", longevityAr: "٦–٨ ساعات · تقديري", notes: ["Orange Blossom", "Peach", "Rose", "Vanilla"], notesAr: ["زهر البرتقال", "خوخ", "ورد", "فانيليا"], image: matchNumber5 }
+  { brand: "IBRAQ", name: "Powder Musk", nameAr: "مسك باودر", price: "EGP 1,400", priceAr: "١٤٠٠ جنيه مصري", priceAmount: 1400, priceCurrency: "EGP ", longevity: "6–8 hrs · approximate", longevityAr: "٦–٨ ساعات · تقديري", notes: ["Jasmine", "Rose", "Cedarwood", "Musk"], notesAr: ["ياسمين", "ورد", "خشب الأرز", "مسك"], image: heroPowderMusk },
+  { brand: "ASSAF", name: "Dangerous Arrogate", nameAr: "دانجرس أروغيت", price: "EGP 2,400", priceAr: "٢٤٠٠ جنيه مصري", priceAmount: 2400, priceCurrency: "EGP ", longevity: "8–10 hrs · approximate", longevityAr: "٨–١٠ ساعات · تقديري", notes: ["Orange", "Bergamot", "Lemon Blossom", "Sandalwood"], notesAr: ["برتقال", "برغموت", "زهر الليمون", "خشب الصندل"], image: heroDangerous },
+  { brand: "LAVERNE", name: "Fearless", nameAr: "فيرلس", price: "EGP 1,950", priceAr: "١٩٥٠ جنيه مصري", priceAmount: 1950, priceCurrency: "EGP ", longevity: "6–8 hrs · approximate", longevityAr: "٦–٨ ساعات · تقديري", notes: ["Bergamot", "Mandarin", "Sandalwood", "Jasmine"], notesAr: ["برغموت", "يوسفي", "خشب الصندل", "ياسمين"], image: heroFearless },
+  { brand: "MATCH", name: "Match Number 5", nameAr: "ماتش نمبر 5", price: "EGP 1,300", priceAr: "١٣٠٠ جنيه مصري", priceAmount: 1300, priceCurrency: "EGP ", longevity: "6–8 hrs · approximate", longevityAr: "٦–٨ ساعات · تقديري", notes: ["Orange Blossom", "Peach", "Rose", "Vanilla"], notesAr: ["زهر البرتقال", "خوخ", "ورد", "فانيليا"], image: heroMatchNumber5 }
 ];
 
 const matchProfiles = {
