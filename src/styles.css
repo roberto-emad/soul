@@ -252,3 +252,8 @@ html[lang="en"] body{font-family:var(--sans)}html[lang="en"] .brand-hero,html[la
 .cart-policy{margin:0 0 12px}
 @media(max-width:520px){.checkout-card{padding:26px 19px}.checkout-order{padding:12px}.checkout-methods{gap:6px}.checkout-methods label{padding:8px;font-size:10px}.checkout-phone-row button{min-width:88px}.checkout-progress{gap:6px}.checkout-progress li{gap:6px;padding:7px;font-size:9px}.checkout-progress li span{width:20px;height:20px}.checkout-review-head{align-items:flex-start;padding:10px}.checkout-edit-details{padding:7px}.checkout-international-phone{gap:6px}.checkout-phone-country{flex-basis:100px}}
 @media(max-width:700px){.hero{min-height:570px;padding-top:32px}.hero-stage{width:100%;min-height:250px;grid-template-columns:1fr 148px 1fr;gap:5px}.featured-image-wrap{width:148px;height:218px}.note-column{max-width:none;gap:6px}.note-pill{min-width:0;width:100%;padding:5px 4px;font-size:7px}.hero-product-copy{min-width:0}.hero-product-brand{margin-top:2px;font-size:8px}}
+.site-header{position:sticky;top:0;z-index:30}
+.audience-link b{display:inline-grid;place-items:center;width:22px;height:22px;margin-inline-start:7px;border:1px solid rgba(224,186,109,.72);border-radius:50%;vertical-align:middle}
+.audience-link b svg{display:block;width:11px;height:11px;fill:none;stroke:var(--gold-light);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:560px){html{scroll-padding-top:112px}}
+
