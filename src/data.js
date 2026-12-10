@@ -99,6 +99,7 @@ export const brands = [
     officialUrl: "https://laverne.co/collections/perfumes",
     products: [
       ["miss-laverne-bloom", "Miss Laverne Bloom", "ميس لافيرن بلوم", laverneMissBloom, "A luminous fruity-floral fragrance that opens with Bulgarian rose, orange blossom and pink pepper, then softens into blackberry, iris, jasmine and peach over patchouli, caramel, vanilla, amber and musk.", "عطر زهري فاكهي يبدأ بالورد البلغاري وزهر البرتقال والفلفل الوردي، ثم يتدرج إلى التوت الأسود والسوسن والياسمين والخوخ، فوق قاعدة من الباتشولي والكراميل والفانيليا والعنبر والمسك."],
+      ["the-one-cheetah", "The One Cheetah", "ذا ون شيتا", "https://laverne.co/cdn/shop/files/Cheetah-Front-HREDITed_jpg.jpg?v=1795445217&width=3000", "A soft floral fragrance opening with jasmine, white flowers, broom blossom and linden blossom, with a heliotrope heart and a smooth sandalwood and vetiver base.", "عطر زهري ناعم يبدأ بالياسمين والزهور البيضاء وزهر الجنّار وزهر الزيزفون، بقلب من الهليوتروب وقاعدة هادئة من خشب الصندل والفيتيفر."],
       ["miss-laverne-garden-set", "Miss Laverne Garden Gift Set", "بوكس ميس لافيرن جاردن", laverneGardenGift, "A floral LAVERNE gift set built around Miss Laverne Garden, presented with a selection of smaller fragrances in a coordinated gift box.", "بوكس هدايا من لافيرن بطابع جاردن، يضم العطر الرئيسي مع مجموعة عطور بأحجام صغيرة داخل علبة متناسقة."],
       ["fearless", "Fearless", "فيرلس", laverneFearless, "A clear citrus opening of bergamot and mandarin leads to sandalwood and jasmine, settling into a warm amber and musk base. Designed as an easy daily fragrance.", "افتتاحية حمضية واضحة من البرغموت واليوسفي، يليها خشب الصندل والياسمين، ثم قاعدة دافئة من العنبر والمسك. عطر مناسب للاستخدام اليومي."],
       ["blue-laverne-elixir", "Blue Laverne Elixir", "بلو لافيرن إليكسير", laverneBlueElixir, "An aromatic, deep composition opening with bergamot, spices and mandarin, moving into leather, cinnamon and saffron over woods, amber and musk.", "تركيبة عطرية عميقة تبدأ بالبرغموت والتوابل واليوسفي، ثم الجلد والقرفة والزعفران، وتستقر على الأخشاب والعنبر والمسك."],
@@ -184,6 +185,13 @@ export const brands = [
 }));
 
 const currentLaverneProfiles = {
+  "the-one-cheetah": {
+    family: ["Floral", "Fruity"], familyAr: ["زهري", "فاكهي"],
+    top: ["Jasmine", "White Flowers", "Broom Blossom", "Linden Blossom"], topAr: ["ياسمين", "زهور بيضاء", "زهر الجنّار", "زهر الزيزفون"],
+    heart: ["Heliotrope"], heartAr: ["هليوتروب"],
+    base: ["Vetiver", "Sandalwood"], baseAr: ["فيتيفر", "خشب الصندل"],
+    longevity: "6–8 hrs · approximate", longevityAr: "٦–٨ ساعات · تقديري", longevityScore: 3, sillage: "1–2 hrs · approximate", sillageAr: "١–٢ ساعة · تقديري"
+  },
   "miss-laverne-bloom": {
     family: ["Fruity", "Floral", "Amber"], familyAr: ["فاكهي", "زهري", "عنبر"],
     top: ["Bulgarian Rose", "Orange Blossom", "Pink Pepper", "Jasmine", "Rose"], topAr: ["ورد بلغاري", "زهر البرتقال", "فلفل وردي", "ياسمين", "ورد"],
@@ -208,6 +216,7 @@ const currentLaverneProfiles = {
   }
 };
 const lavernePrices = {
+  "the-one-cheetah": 1900,
   "miss-laverne-bloom": 2100,
   "miss-laverne-garden-set": 5000,
   "fearless": 1950,
@@ -496,3 +505,4 @@ assafBrand.products = assafBrand.products.map((product) => {
     ...(amount ? { price: `EGP ${amount.toLocaleString("en-US")}`, priceAr: `${amount.toLocaleString("ar-EG")} جنيه مصري`, priceAmount: amount, priceCurrency: "EGP " } : {})
   };
 });
+
