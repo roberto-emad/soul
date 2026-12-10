@@ -139,7 +139,10 @@ export function SignupPage({ lang }) {
     const destination = from ? `${from.pathname}${from.search ?? ""}${from.hash ?? ""}` : "/account";
     const { data, error } = await supabase.auth.signUp({ email: email.trim(), password, options: { data: { full_name: name.trim() }, emailRedirectTo: appRedirectUrl(destination) } });
     setBusy(false);
-    if (error) { setMessage(t.authSignupError); return; }
+    if (error) {
+      setMessage(error.code === "over_email_send_rate_limit" ? t.authSignupRateLimitError : t.authSignupError);
+      return;
+    }
     if (data.session) navigate(destination, { replace: true });
     else setSuccess(true);
   }
