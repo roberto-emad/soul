@@ -5,6 +5,11 @@ import { supabase } from "../lib/supabase.js";
 import { copy } from "../translations.js";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function appRedirectUrl(path) {
+  const appBase = new URL(import.meta.env.BASE_URL, window.location.origin);
+  return new URL(String(path).replace(/^\/+/, ""), appBase).toString();
+}
+
 function normalizePhoneDigits(value) {
   return [...value].flatMap((char) => {
     const code = char.charCodeAt(0);
@@ -132,7 +137,7 @@ export function SignupPage({ lang }) {
     setBusy(true);
     const from = location.state?.from;
     const destination = from ? `${from.pathname}${from.search ?? ""}${from.hash ?? ""}` : "/account";
-    const { data, error } = await supabase.auth.signUp({ email: email.trim(), password, options: { data: { full_name: name.trim() }, emailRedirectTo: `${window.location.origin}${destination}` } });
+    const { data, error } = await supabase.auth.signUp({ email: email.trim(), password, options: { data: { full_name: name.trim() }, emailRedirectTo: appRedirectUrl(destination) } });
     setBusy(false);
     if (error) { setMessage(t.authSignupError); return; }
     if (data.session) navigate(destination, { replace: true });
@@ -164,7 +169,7 @@ export function ForgotPasswordPage({ lang }) {
     if (!emailPattern.test(email.trim())) { setError(t.validationEmail); return; }
     if (!configured) { setError(t.authSetupRequired); return; }
     setBusy(true);
-    const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/reset-password` });
+    const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: appRedirectUrl("/reset-password") });
     setBusy(false);
     if (resetError) setError(t.authResetError); else setSuccess(true);
   }
