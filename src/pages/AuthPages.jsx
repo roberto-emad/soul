@@ -171,7 +171,9 @@ export function ForgotPasswordPage({ lang }) {
     setBusy(true);
     const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: appRedirectUrl("/reset-password") });
     setBusy(false);
-    if (resetError) setError(t.authResetError); else setSuccess(true);
+    if (resetError) {
+      setError(resetError.code === "over_email_send_rate_limit" ? t.authResetRateLimitError : t.authResetError);
+    } else setSuccess(true);
   }
   return <AuthFrame lang={lang} eyebrow="SOUL · ACCOUNT RECOVERY" title={t.forgotPassword}><AuthError message={error}/>{success && <p className="auth-success" role="status">{t.resetCheckEmail}</p>}
     <form className="auth-form" onSubmit={submit} noValidate><label>{t.emailLabel}<input type="email" autoComplete="email" value={email} onChange={(event)=>setEmail(event.target.value)}/></label><button className="auth-submit" disabled={busy}>{busy ? t.authPleaseWait : t.sendResetLink}</button></form>
