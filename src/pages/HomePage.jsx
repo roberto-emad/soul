@@ -64,12 +64,12 @@ function Bestsellers({ lang, onAdd }) {
     const product = brand?.products.find((entry) => entry.id === productId);
     return product ? { ...product, brand: brand.name, brandId } : null;
   }).filter(Boolean);
-  return <section className="section bestsellers-section" id="bestsellers"><div className="section-heading heading-row"><div><span className="eyebrow">{t.bestEyebrow}</span><h2>{t.bestsTitle}</h2></div><a className="underlined-link" href="#brands">{t.viewAll}</a></div><div className="product-grid">{bestsellers.map((product) => <ProductCard key={`${product.brandId}:${product.id}`} product={{ ...product, tag: t.featured, tagAr: t.featured }} lang={lang} onAdd={onAdd} detailTo={product.profile || product.collectionItems ? `/brands/${product.brandId}/products/${product.id}` : undefined}/>)}</div></section>;
+  return <section className="section bestsellers-section" id="bestsellers"><div className="section-heading heading-row"><div><span className="eyebrow">{t.bestEyebrow}</span><h2>{t.bestsTitle}</h2></div><a className="underlined-link" href="#brands">{t.viewAll}<svg className="link-arrow-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div><div className="product-grid">{bestsellers.map((product) => <ProductCard key={`${product.brandId}:${product.id}`} product={{ ...product, tag: t.featured, tagAr: t.featured }} lang={lang} onAdd={onAdd} detailTo={product.profile || product.collectionItems ? `/brands/${product.brandId}/products/${product.id}` : undefined}/>)}</div></section>;
 }
 
 function ClosingBanner({ lang }) {
   const t = copy[lang];
-  return <section className="closing-banner" id="about"><span className="closing-mark">S</span><div><span className="eyebrow">{t.closingEyebrow}</span><h2>{t.closingTitle}</h2></div><a href="#brands" className="outline-button">{t.exploreScents}</a></section>;
+  return <section className="closing-banner" id="about"><span className="closing-mark">S</span><div><span className="eyebrow">{t.closingEyebrow}</span><h2>{t.closingTitle}</h2></div><a href="#brands" className="outline-button">{t.exploreScents}<svg className="link-arrow-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a></section>;
 }
 
 export default function HomePage({ lang, onAdd, showToast }) {
