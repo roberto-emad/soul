@@ -256,4 +256,9 @@ html[lang="en"] body{font-family:var(--sans)}html[lang="en"] .brand-hero,html[la
 .audience-link b{display:inline-grid;place-items:center;width:22px;height:22px;margin-inline-start:7px;border:1px solid rgba(224,186,109,.72);border-radius:50%;vertical-align:middle}
 .audience-link b svg{display:block;width:11px;height:11px;fill:none;stroke:var(--gold-light);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:560px){html{scroll-padding-top:112px}}
+.link-arrow-icon{width:12px;height:12px;margin-inline-start:7px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.site-search-results>a>b{display:grid;place-items:center;width:22px;height:22px;border:1px solid rgba(198,153,66,.55);border-radius:50%}
+.site-search-results>a>b svg{width:11px;height:11px;fill:none;stroke:#a17d49;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.newsletter-field button{display:grid;place-items:center;color:var(--gold-light)}
+.newsletter-field button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 
