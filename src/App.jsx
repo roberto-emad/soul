@@ -7,6 +7,7 @@ import { CheckoutPage, ForgotPasswordPage, LoginPage, ResetPasswordPage, SignupP
 import BrandPage from "./pages/BrandPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import ProductPage from "./pages/ProductPage.jsx";
+import PolicyPage from "./pages/PolicyPage.jsx";
 import CartDrawer from "./components/CartDrawer.jsx";
 import WhatsAppInquiry from "./components/WhatsAppInquiry.jsx";
 import { supabase } from "./lib/supabase.js";
@@ -126,6 +127,8 @@ export default function App() {
       <Route path="/" element={<HomePage lang={lang} onAdd={onAdd} showToast={setToast}/>}/>
       <Route path="/brands/:brandId" element={<BrandPage lang={lang} onAdd={onAdd} showToast={setToast}/>}/>
       <Route path="/brands/:brandId/products/:productId" element={<ProductPage lang={lang} onAdd={onAdd} showToast={setToast}/>}/>
+      <Route path="/privacy" element={<PolicyPage lang={lang} type="privacy" showToast={setToast}/>}/>
+      <Route path="/terms" element={<PolicyPage lang={lang} type="terms" showToast={setToast}/>}/>
       <Route path="/login" element={<LoginPage lang={lang}/>}/>
       <Route path="/signup" element={<SignupPage lang={lang}/>}/>
       <Route path="/forgot-password" element={<ForgotPasswordPage lang={lang}/>}/>
@@ -141,3 +144,4 @@ export default function App() {
     <div className={`toast ${toast ? "show" : ""}`} role="status" aria-live="polite">{toast}</div>
   </>;
 }
+
