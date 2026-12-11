@@ -12,6 +12,11 @@ import matchSauv from "../assets/images/match/match-sauv.jpeg";
 import matchLina from "../assets/images/match/match-lina.jpeg";
 import matchMillion from "../assets/images/match/match-million.jpeg";
 import ibraqTobaccoBox from "../assets/images/ibraq/tobacco-collection-box.png";
+import ibraqSpicyOud from "../assets/images/ibraq/spicy-oud-proud-dose.png";
+import ibraqMalayanLthr from "../assets/images/ibraq/malayan-lthr.png";
+import ibraqTurquoiseVetiver from "../assets/images/ibraq/turquoise-vetiver.png";
+import ibraqMexicanTobacco from "../assets/images/ibraq/mexican-tobacco.png";
+import ibraqSpanishTobacco from "../assets/images/ibraq/spanish-tobacco.png";
 import ibraqBalasRose from "../assets/images/ibraq/balas-rose.jpeg";
 import ibraqNudeCoral from "../assets/images/ibraq/nude-coral-diamond.jpeg";
 import ibraqBlueDiamondAqua from "../assets/images/ibraq/blue-diamond-aqua.jpeg";
@@ -68,6 +73,11 @@ export const brands = [
       ["diamond-burgundy-single", "Diamond Collection · Single fragrance", "دايموند · عطر واحد", ibraqBalasRose, "Choose one fragrance from the Diamond Burgundy Box trio.", "اختار عطرًا واحدًا من مجموعة البوكس النبيتي."],
       ["tobacco-collection-box", "Tobacco Collection Box · 9 × 20ml", "بوكس توباكو · ٩ × ٢٠ مل", ibraqTobaccoBox, "A nine-piece collection of IBRAQ Tobacco fragrances.", "مجموعة من ٩ قطع من عطور إبراق توباكو."],
       ["tobacco-collection-single", "Tobacco Collection · Single 20ml", "توباكو · قطعة واحدة ٢٠ مل", ibraqTobaccoBox, "Choose one fragrance from the Tobacco collection.", "اختار عطرًا واحدًا من مجموعة توباكو."],
+      ["spicy-oud-proud-dose", "SO₂ Spicy Oud · Proud Dose 75ml", "سو₂ سبايسي عود · براود دوز ٧٥ مل", ibraqSpicyOud, "Oriental oud and white flowers meet caramel, amber and spices, with jasmine, vetiver, musk and agarwood in the dry-down.", "عود شرقي وزهور بيضاء مع الكراميل والعنبر والتوابل، وتستقر الرائحة على الياسمين والفيتيفر والمسك وخشب العود."],
+      ["malayan-lthr", "Malayan LTHR 75ml", "مالايان لذر ٧٥ مل", ibraqMalayanLthr, "A bold fruity-leather fragrance with raspberry, lychee and red berries, saffron, rose and violet, over oud, leather, sandalwood, amber and patchouli.", "عطر جلدي فاكهي جريء بالتوت والليتشي والكشمش الأحمر، مع الزعفران والورد والبنفسج، فوق قاعدة من العود والجلد والصندل والعنبر والباتشولي."],
+      ["turquoise-vetiver", "Turquoise Vetiver 75ml", "تركواز فيتيفر ٧٥ مل", ibraqTurquoiseVetiver, "A fresh spicy-woody blend of ginger, citrus, black pepper and iris, with vetiver and Paradisone over cedarwood and patchouli.", "مزيج منعش متبل وخشبي من الزنجبيل والحمضيات والفلفل الأسود والسوسن، مع الفيتيفر والباراديسون فوق قاعدة من خشب الأرز والباتشولي."],
+      ["mexican-tobacco", "Mexican Tobacco 100ml", "مكسيكان توباكو ١٠٠ مل", ibraqMexicanTobacco, "A warm tobacco composition opening with cedarwood and dark chocolate, moving through lilac and cinnamon, and settling on amber, Mexican tobacco and rose.", "تركيبة دافئة من التوباكو تبدأ بخشب الأرز والشوكولاتة الداكنة، ثم الليلك والقرفة، وتستقر على العنبر والتوباكو المكسيكي والورد."],
+      ["spanish-tobacco", "Spanish Tobacco 100ml", "سبانيش توباكو ١٠٠ مل", ibraqSpanishTobacco, "An aromatic tobacco fragrance with aquatic notes, saffron and tonka, a heart of cocoa, amber and Spanish tobacco, over iris and woods.", "عطر توباكو عطري بنفحات مائية وزعفران وتونكا، وقلب من الكاكاو والعنبر والتوباكو الإسباني، فوق قاعدة من السوسن والأخشاب."],
       ["musk-collection-box", "Musk Collection · 5 fragrances", "بوكس مجموعة المسك · ٥ عطور", ibraqMuskCollectionBox, "A five-fragrance IBRAQ Musk Collection gift box featuring Special Musk, Powder Musk, Pomegranate Musk, Raspberry Musk and Blueberry Musk.", "بوكس هدايا من مجموعة مسك إبراق يضم خمسة عطور: مسك الخاص، مسك الباودر، مسك عبق الرمان، مسك الرازبيري، ومسك البلوبيري."],
       ["musk-collection-single", "Musk Collection · Single fragrance", "مجموعة المسك · قطعة واحدة", ibraqMuskCollectionBottles, "Choose one of five IBRAQ musk fragrances: Special, Powder, Pomegranate, Raspberry or Blueberry Musk.", "اختار نوعًا واحدًا من خمسة عطور مسك من إبراق: مسك الخاص، الباودر، عبق الرمان، الرازبيري، أو البلوبيري."]
     ]
@@ -134,6 +144,9 @@ export const brands = [
     id, name, nameAr, image, description, descriptionAr,
     ...(brand.id === "match" ? { price: "EGP 1,300", priceAr: "١٣٠٠ جنيه مصري", priceAmount: 1300, priceCurrency: "EGP " } : {}),
     ...(brand.id === "ibraq" && !id.startsWith("tobacco-collection") ? { price: "EGP 2,100", priceAr: "٢١٠٠ جنيه مصري", priceAmount: 2100, priceCurrency: "EGP " } : {}),
+    ...(id === "spicy-oud-proud-dose" || id === "malayan-lthr" ? { price: "EGP 1,900", priceAr: "١٩٠٠ جنيه مصري", priceAmount: 1900, priceCurrency: "EGP " } : {}),
+    ...(id === "turquoise-vetiver" ? { price: "EGP 1,850", priceAr: "١٨٥٠ جنيه مصري", priceAmount: 1850, priceCurrency: "EGP " } : {}),
+    ...(id === "mexican-tobacco" || id === "spanish-tobacco" ? { price: "EGP 2,400", priceAr: "٢٤٠٠ جنيه مصري", priceAmount: 2400, priceCurrency: "EGP " } : {}),
     ...(id === "powder-musk" ? { price: "EGP 1,400", priceAr: "١٤٠٠ جنيه مصري", priceAmount: 1400, priceCurrency: "EGP " } : {}),
     ...(id === "abaq-pomegranate" ? { price: "EGP 1,300", priceAr: "١٣٠٠ جنيه مصري", priceAmount: 1300, priceCurrency: "EGP " } : {}),
     ...(id === "diamond-grey-box" ? {
@@ -397,6 +410,41 @@ const currentIbraqProfiles = {
     base: ["Musk", "Amber", "Pomegranate"], baseAr: ["مسك", "عنبر", "رمان"],
     longevity: "6–8 hrs · approximate", longevityAr: "٦–٨ ساعات · تقديري", longevityScore: 3,
     sillage: "1–2 hrs · approximate", sillageAr: "١–٢ ساعة · تقديري", sillageScore: 2
+  },
+  "spicy-oud-proud-dose": {
+    family: ["Oriental", "Spicy", "Amber"], familyAr: ["شرقي", "متبل", "عنبر"],
+    top: ["Oud", "White Flowers"], topAr: ["عود", "زهور بيضاء"],
+    heart: ["Caramel", "Amber", "Spices"], heartAr: ["كراميل", "عنبر", "توابل"],
+    base: ["Jasmine", "Vetiver", "Musk", "Agarwood"], baseAr: ["ياسمين", "فيتيفر", "مسك", "خشب العود"],
+    longevity: "8–10 hrs · approximate", longevityAr: "٨–١٠ ساعات · تقديري", longevityScore: 4, sillage: "2–3 hrs · approximate", sillageAr: "٢–٣ ساعات · تقديري", sillageScore: 4
+  },
+  "malayan-lthr": {
+    family: ["Fruity", "Leather", "Woody"], familyAr: ["فاكهي", "جلدي", "خشبي"],
+    top: ["Raspberry", "Lychee", "Red Berries", "Red Currant"], topAr: ["توت العليق", "ليتشي", "توت أحمر", "كشمش أحمر"],
+    heart: ["Saffron", "Rose", "Violet", "Olibanum"], heartAr: ["زعفران", "ورد", "بنفسج", "لبان"],
+    base: ["Oud", "Leather", "Sandalwood", "Amber", "Patchouli"], baseAr: ["عود", "جلد", "خشب الصندل", "عنبر", "باتشولي"],
+    longevity: "8–10 hrs · approximate", longevityAr: "٨–١٠ ساعات · تقديري", longevityScore: 4, sillage: "2–3 hrs · approximate", sillageAr: "٢–٣ ساعات · تقديري", sillageScore: 4
+  },
+  "turquoise-vetiver": {
+    family: ["Citrus", "Spicy", "Woody"], familyAr: ["حمضي", "متبل", "خشبي"],
+    top: ["Ginger", "Lemon", "Mandarin", "Black Pepper", "Iris"], topAr: ["زنجبيل", "ليمون", "يوسفي", "فلفل أسود", "سوسن"],
+    heart: ["Bergamot", "Vetiver", "Paradisone"], heartAr: ["برغموت", "فيتيفر", "باراديسون"],
+    base: ["Cedarwood", "Patchouli"], baseAr: ["خشب الأرز", "باتشولي"],
+    longevity: "6–8 hrs · approximate", longevityAr: "٦–٨ ساعات · تقديري", longevityScore: 3, sillage: "1–2 hrs · approximate", sillageAr: "١–٢ ساعة · تقديري", sillageScore: 3
+  },
+  "mexican-tobacco": {
+    family: ["Woody", "Warm Spicy", "Tobacco"], familyAr: ["خشبي", "متبل دافئ", "توباكو"],
+    top: ["Cedarwood", "Dark Chocolate"], topAr: ["خشب الأرز", "شوكولاتة داكنة"],
+    heart: ["Lilac", "Cinnamon"], heartAr: ["ليلك", "قرفة"],
+    base: ["Amber", "Mexican Tobacco", "Rose"], baseAr: ["عنبر", "توباكو مكسيكي", "ورد"],
+    longevity: "8–10 hrs · approximate", longevityAr: "٨–١٠ ساعات · تقديري", longevityScore: 4, sillage: "2–3 hrs · approximate", sillageAr: "٢–٣ ساعات · تقديري", sillageScore: 4
+  },
+  "spanish-tobacco": {
+    family: ["Aromatic", "Tobacco", "Woody"], familyAr: ["عطري", "توباكو", "خشبي"],
+    top: ["Aquatic Notes", "Saffron", "Tonka Bean"], topAr: ["نفحات مائية", "زعفران", "حبوب التونكا"],
+    heart: ["Cocoa", "Amber", "Spanish Tobacco"], heartAr: ["كاكاو", "عنبر", "توباكو إسباني"],
+    base: ["Iris", "Woody Notes"], baseAr: ["سوسن", "نفحات خشبية"],
+    longevity: "8–10 hrs · approximate", longevityAr: "٨–١٠ ساعات · تقديري", longevityScore: 4, sillage: "2–3 hrs · approximate", sillageAr: "٢–٣ ساعات · تقديري", sillageScore: 4
   }
 };
 const muskBundleProfiles = {

@@ -35,7 +35,7 @@ function AudienceSection({ lang, onAdd }) {
   const [selectedGroup, setSelectedGroup] = useState("");
   const assignments = {
     forHer: ["ibraq:balas-rose", "ibraq:pink-diamond-sakura", "ibraq:purple-heart-diamond", "ibraq:diamond-burgundy-box", "ibraq:diamond-burgundy-single", "assaf:miss-arrogate-deluxe", "assaf:lip-stick", "assaf:first-night", "assaf:miss-gris-intense", "laverne:miss-laverne-bloom", "laverne:miss-laverne-garden-set", "laverne:miss-laverne-little-garden", "match:match-carora-girl", "match:match-number-5", "match:bridal-musk", "match:match-lina", "match:match-rouge"],
-    forHim: ["ibraq:tobacco-collection-box", "ibraq:tobacco-collection-single", "laverne:blue-laverne-elixir", "match:match-sauv", "match:match-million"],
+    forHim: ["ibraq:tobacco-collection-box", "ibraq:tobacco-collection-single", "ibraq:spicy-oud-proud-dose", "ibraq:malayan-lthr", "ibraq:turquoise-vetiver", "ibraq:mexican-tobacco", "ibraq:spanish-tobacco", "laverne:blue-laverne-elixir", "match:match-sauv", "match:match-million"],
     forAll: []
   };
   const assignedToHerOrHim = new Set([...assignments.forHer, ...assignments.forHim]);
