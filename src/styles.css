@@ -261,4 +261,14 @@ html[lang="en"] body{font-family:var(--sans)}html[lang="en"] .brand-hero,html[la
 .site-search-results>a>b svg{width:11px;height:11px;fill:none;stroke:#a17d49;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .newsletter-field button{display:grid;place-items:center;color:var(--gold-light)}
 .newsletter-field button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.policy-page.section{padding:52px 0 0;background:#f8f2eb;color:#241817;min-height:75vh}
+.policy-back{position:static;display:block;width:min(820px,88%);margin:0 auto 18px;color:#765633}
+.policy-card{width:min(820px,88%);margin:0 auto 60px;padding:clamp(24px,5vw,48px);background:#fffaf5;border:1px solid #e8ddcf}
+.policy-card .eyebrow{color:#99713a}
+.policy-card h1{margin:10px 0 14px;font:500 clamp(27px,5vw,38px) var(--serif);color:#241817}
+.policy-card>p,.policy-card li{font-size:13px;line-height:1.95;color:#68594d}
+.policy-card ul{padding-inline-start:22px;margin:18px 0 28px}
+.policy-card li{padding-inline-start:5px;margin:0 0 10px}
+.policy-card .outline-button{background:#210608;color:#f3d99e;border-color:#b98e4a}
+@media(max-width:560px){.policy-page.section{padding-top:34px}.policy-card{margin-bottom:42px}.policy-card>p,.policy-card li{font-size:12px}}
 
