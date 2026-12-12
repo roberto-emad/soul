@@ -271,4 +271,5 @@ html[lang="en"] body{font-family:var(--sans)}html[lang="en"] .brand-hero,html[la
 .policy-card li{padding-inline-start:5px;margin:0 0 10px}
 .policy-card .outline-button{background:#210608;color:#f3d99e;border-color:#b98e4a}
 @media(max-width:560px){.policy-page.section{padding-top:34px}.policy-card{margin-bottom:42px}.policy-card>p,.policy-card li{font-size:12px}}
+html[lang="ar"] .product-bottom>span:first-child{font-size:12px}html[lang="ar"] .detail-price{font-size:22px}html[lang="ar"] .cart-item-price{font-size:12px}html[lang="ar"] .cart-subtotal strong{font-size:14px}@media(max-width:700px){html[lang="ar"] .detail-price{font-size:19px}}
 
