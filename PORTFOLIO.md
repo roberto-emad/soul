@@ -1,7 +1,21 @@
 # Robert Emad · روبرت عماد
-**مطوّر واجهات ويب ومتاجر إلكترونية**  |  React · JavaScript · Vite · Supabase
+**مطوّر واجهات ويب ومتاجر إلكترونية**  |  React · Next.js · TypeScript · JavaScript · Vite · Supabase
 
 أبني واجهات تسوّق بالعربية والإنجليزية، وأربط خطوات الشراء بحساب العميل ولوحة إدارة الطلبات.
+
+## FreshCart — متجر إلكتروني متعدد الأقسام
+
+**Next.js · TypeScript · REST API**
+
+يعرض المتجر المنتجات بأسعار بالجنيه المصري، ويجلب بياناتها من واجهة Route البرمجية. يقدر المتسوّق يحتفظ بمنتج لوقت لاحق في المفضلة أو يضيفه للسلة لإتمام الشراء.
+
+- **اختيار المنتج** — تصفّح حسب القسم أو العلامة التجارية، ثم راجع صور المنتج وتقييماته في صفحة التفاصيل.
+- **إدارة السلة** — عدّل الكميات أو احذف منتجًا قبل تأكيد الطلب.
+- **إتمام الشراء** — احفظ عنوان التوصيل، واختر الدفع عند الاستلام أو الدفع الإلكتروني، ثم تابع الطلب من حسابك.
+
+[استعرض كود FreshCart على GitHub](https://github.com/roberto-emad/freshcart)
+
+---
 
 ## SOUL — متجر عطور
 <p align="center"><img src="assets/images/hero-cutouts/powder-musk.png" width="22%" alt="Powder Musk"> <img src="assets/images/hero-cutouts/fearless.png" width="22%" alt="Fearless"> <img src="assets/images/hero-cutouts/match-number-5.png" width="22%" alt="Match Number 5"></p>
