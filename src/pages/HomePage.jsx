@@ -17,7 +17,7 @@ function Hero({ lang }) {
       <div className="note-column">{item.notes.slice(0, 2).map((note, i) => <span className="note-pill" key={`${index}-a-${i}`}>{lang === "ar" ? item.notesAr[i] : note}</span>)}</div>
       <div className="featured-image-wrap" data-brand={item.brand.toLowerCase()}><img className="featured-image" src={item.image} alt={t.featured}/></div>
       <div className="note-column">{item.notes.slice(2).map((note, i) => <span className="note-pill" key={`${index}-b-${i}`}>{lang === "ar" ? item.notesAr[i + 2] : note}</span>)}</div>
-    </div><div className="hero-product-copy"><span className="hero-product-brand">{item.brand}</span><h1>{lang === "ar" ? item.nameAr : item.name}</h1><p className="hero-meta"><span>{lang === "ar" ? item.priceAr : item.price}</span><span>·</span><span>{lang === "ar" ? item.longevityAr : item.longevity}</span></p>
+    </div><div className="hero-product-copy"><span className="hero-product-brand">{item.brand}</span><h1>{lang === "ar" ? item.nameAr : item.name}</h1><p className="hero-meta"><span className="hero-prices"><del>{lang === "ar" ? item.originalPriceAr : item.originalPrice}</del><strong>{lang === "ar" ? item.priceAr : item.price}</strong></span><span>·</span><span>{lang === "ar" ? item.longevityAr : item.longevity}</span></p>
       <div className="slider-controls"><button className="slider-arrow" type="button" onClick={() => go(-1)} aria-label="Previous">‹</button><span className="slide-count">{activeIndex + 1} / {fragrances.length}</span><button className="slider-arrow" type="button" onClick={() => go(1)} aria-label="Next">›</button></div>
     </div><a href="#brands" className="scroll-cue"><span></span><span>{t.heroScroll}</span></a>
   </section>;
