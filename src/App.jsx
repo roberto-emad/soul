@@ -3,6 +3,7 @@ import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "./auth/AuthContext.jsx";
 import ProtectedRoute from "./auth/ProtectedRoute.jsx";
 import Header from "./components/Header.jsx";
+import SaleBanner from "./components/SaleBanner.jsx";
 import { CheckoutPage, ForgotPasswordPage, LoginPage, ResetPasswordPage, SignupPage, AccountPage, AdminOrdersPage, MyOrdersPage } from "./pages/AuthPages.jsx";
 import BrandPage from "./pages/BrandPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
@@ -21,12 +22,10 @@ function normalizeCart(items) {
     .filter((item) => !(item.brand?.toLowerCase().includes("ibraq") && removedIbraqItems.has(item.id || item.key?.split(":").at(-1))) && !(item.brand?.toLowerCase().includes("assaf") && removedAssafItems.has(item.id || item.key?.split(":").at(-1))))
     .map((item) => ({ ...item, quantity: Math.max(1, Number.parseInt(item.quantity, 10) || 1) }))
     .map((item) => {
-      if (item.brand?.toLowerCase().includes("match")) return { ...item, price: "EGP 1,300", priceAmount: 1300, priceCurrency: "EGP " };
-      for (const brandId of ["ibraq", "assaf", "laverne"]) {
-        if (item.brand?.toLowerCase().includes(brandId)) {
-          const product = brands.find((brand) => brand.id === brandId)?.products.find((entry) => entry.id === (item.productId || item.id) || (item.id || "").startsWith(`${entry.id}-`));
-          if (product) return { ...item, productId: product.id, name: item.id !== product.id ? item.name : product.name, nameAr: item.id !== product.id ? item.nameAr : product.nameAr, image: item.image || product.image, price: product.price, priceAmount: product.priceAmount, priceCurrency: product.priceCurrency };
-        }
+      const brand = brands.find((entry) => item.brand?.toLowerCase().includes(entry.id));
+      if (brand) {
+        const product = brand.products.find((entry) => entry.id === (item.productId || item.id) || (item.id || "").startsWith(`${entry.id}-`));
+        if (product) return { ...item, productId: product.id, name: item.id !== product.id ? item.name : product.name, nameAr: item.id !== product.id ? item.nameAr : product.nameAr, image: item.image || product.image, price: product.price, priceAr: product.priceAr, originalPrice: product.originalPrice, originalPriceAr: product.originalPriceAr, originalPriceAmount: product.originalPriceAmount, priceAmount: product.priceAmount, priceCurrency: product.priceCurrency };
       }
       return item;
     });
@@ -106,7 +105,8 @@ export default function App() {
       if (existing) return items.map((item) => item.key === key ? { ...item, quantity: (Number(item.quantity) || 0) + 1 } : item);
       return [...items, {
         key, id: product.id || key, productId: product.productId || product.id || key, name: product.name, nameAr: product.nameAr || product.name,
-        brand: product.brand || "SOUL", image: product.image || "", price: product.price || "",
+        brand: product.brand || "SOUL", image: product.image || "", price: product.price || "", priceAr: product.priceAr || "",
+        originalPrice: product.originalPrice || "", originalPriceAr: product.originalPriceAr || "", originalPriceAmount: product.originalPriceAmount ?? null,
         priceAmount, priceCurrency: product.priceCurrency || priceMatch?.[1] || "", quantity: 1
       }];
     });
@@ -123,6 +123,7 @@ export default function App() {
 
   return <>
     <Header lang={lang} setLang={setLang} bagCount={bagCount} isAuthenticated={Boolean(user)} isAdmin={user?.app_metadata?.role === "admin"} onCartOpen={() => setCartOpen(true)}/>
+    <SaleBanner lang={lang}/>
     <Routes>
       <Route path="/" element={<HomePage lang={lang} onAdd={onAdd} showToast={setToast}/>}/>
       <Route path="/brands/:brandId" element={<BrandPage lang={lang} onAdd={onAdd} showToast={setToast}/>}/>
