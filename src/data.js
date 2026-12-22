@@ -285,6 +285,32 @@ export const fragrances = [
   { brand: "MATCH", name: "Match Number 5", nameAr: "ماتش نمبر 5", price: "EGP 1,300", priceAr: "١٣٠٠ جنيه مصري", priceAmount: 1300, priceCurrency: "EGP ", longevity: "6–8 hrs · approximate", longevityAr: "٦–٨ ساعات · تقديري", notes: ["Orange Blossom", "Peach", "Rose", "Vanilla"], notesAr: ["زهر البرتقال", "خوخ", "ورد", "فانيليا"], image: heroMatchNumber5 }
 ];
 
+function salePriceFor(amount) {
+  if (!Number.isFinite(Number(amount))) return null;
+  const discounted = Math.floor(Number(amount) * 0.85);
+  return Math.floor((discounted - 9) / 10) * 10 + 9;
+}
+
+function withSalePrice(product) {
+  const originalAmount = Number(product.priceAmount);
+  if (!Number.isFinite(originalAmount)) return product;
+  const saleAmount = salePriceFor(originalAmount);
+  return {
+    ...product,
+    originalPriceAmount: originalAmount,
+    originalPrice: `EGP ${originalAmount.toLocaleString("en-US")}`,
+    originalPriceAr: `${originalAmount.toLocaleString("ar-EG")} جنيه مصري`,
+    price: `EGP ${saleAmount.toLocaleString("en-US")}`,
+    priceAr: `${saleAmount.toLocaleString("ar-EG")} جنيه مصري`,
+    priceAmount: saleAmount,
+    priceCurrency: product.priceCurrency || "EGP "
+  };
+}
+
+for (let index = 0; index < fragrances.length; index += 1) {
+  fragrances[index] = withSalePrice(fragrances[index]);
+}
+
 const matchProfiles = {
   "match-carora-girl": {
     family: ["Floral", "Gourmand"], familyAr: ["زهري", "حلو"],
@@ -552,5 +578,9 @@ assafBrand.products = assafBrand.products.map((product) => {
     profile: currentAssafProfiles[product.id] || product.profile,
     ...(amount ? { price: `EGP ${amount.toLocaleString("en-US")}`, priceAr: `${amount.toLocaleString("ar-EG")} جنيه مصري`, priceAmount: amount, priceCurrency: "EGP " } : {})
   };
+});
+
+brands.forEach((brand) => {
+  brand.products = brand.products.map(withSalePrice);
 });
 
