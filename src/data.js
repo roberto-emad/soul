@@ -295,11 +295,12 @@ function withSalePrice(product) {
   const originalAmount = Number(product.priceAmount);
   if (!Number.isFinite(originalAmount)) return product;
   const saleAmount = salePriceFor(originalAmount);
+  const displayedOriginalAmount = originalAmount - 1;
   return {
     ...product,
-    originalPriceAmount: originalAmount,
-    originalPrice: `EGP ${originalAmount.toLocaleString("en-US")}`,
-    originalPriceAr: `${originalAmount.toLocaleString("ar-EG")} جنيه مصري`,
+    originalPriceAmount: displayedOriginalAmount,
+    originalPrice: `EGP ${displayedOriginalAmount.toLocaleString("en-US")}`,
+    originalPriceAr: `${displayedOriginalAmount.toLocaleString("ar-EG")} جنيه مصري`,
     price: `EGP ${saleAmount.toLocaleString("en-US")}`,
     priceAr: `${saleAmount.toLocaleString("ar-EG")} جنيه مصري`,
     priceAmount: saleAmount,
