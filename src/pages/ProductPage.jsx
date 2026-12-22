@@ -86,7 +86,7 @@ export default function ProductPage({ lang, onAdd, showToast }) {
       <div className="detail-content">
         <span className="eyebrow detail-brand">{brand.name}</span>
         <h1>{name}</h1>
-        <p className="detail-price">{lang === "ar" ? (product.priceAr || product.price || t.price) : (product.price || t.price)}</p>
+        <p className="detail-price">{product.originalPriceAmount && <del>{lang === "ar" ? product.originalPriceAr : product.originalPrice}</del>}<strong>{lang === "ar" ? (product.priceAr || product.price || t.price) : (product.price || t.price)}</strong></p>
         <p className="detail-description">{lang === "ar" ? product.descriptionAr : product.description}</p>
         {product.options && <label className="product-option-label"><span>{lang === "ar" ? "اختار نوع المسك" : "Choose a musk"}</span><select value={selectedOption?.en || ""} onChange={(event) => setSelectedOptionId(event.target.value)}>{product.options.map((option) => <option value={option.en} key={option.en}>{lang === "ar" ? option.ar : option.en}</option>)}</select></label>}
         {profile ? <>
