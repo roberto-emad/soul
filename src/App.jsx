@@ -3,7 +3,6 @@ import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "./auth/AuthContext.jsx";
 import ProtectedRoute from "./auth/ProtectedRoute.jsx";
 import Header from "./components/Header.jsx";
-import SaleBanner from "./components/SaleBanner.jsx";
 import { CheckoutPage, ForgotPasswordPage, LoginPage, ResetPasswordPage, SignupPage, AccountPage, AdminOrdersPage, MyOrdersPage } from "./pages/AuthPages.jsx";
 import BrandPage from "./pages/BrandPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
@@ -123,7 +122,6 @@ export default function App() {
 
   return <>
     <Header lang={lang} setLang={setLang} bagCount={bagCount} isAuthenticated={Boolean(user)} isAdmin={user?.app_metadata?.role === "admin"} onCartOpen={() => setCartOpen(true)}/>
-    <SaleBanner lang={lang}/>
     <Routes>
       <Route path="/" element={<HomePage lang={lang} onAdd={onAdd} showToast={setToast}/>}/>
       <Route path="/brands/:brandId" element={<BrandPage lang={lang} onAdd={onAdd} showToast={setToast}/>}/>
